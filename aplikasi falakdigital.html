@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FalakDigital — Ilmu Falak & Astronomi Islam</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#050a18;--bg2:#0b1228;--card:rgba(12,20,48,.85);--accent:#c9a243;--accent2:#e8c96a;--emerald:#0fa68e;--text:#eee5d0;--muted:#7a8aa8;--border:rgba(50,65,100,.4)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.main-nav{position:fixed;top:0;left:0;right:0;z-index:200;backdrop-filter:blur(24px);background:rgba(5,10,24,.75);border-bottom:1px solid var(--border);transition:all .3s}
+.main-nav.scrolled{background:rgba(5,10,24,.95)}
+.nav-link{padding:.4rem .7rem;border-radius:8px;font-size:.82rem;color:var(--muted);cursor:pointer;transition:all .3s;background:none;border:none;font-family:inherit;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--accent2);background:rgba(201,162,67,.08)}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(160deg,#050a18,#0a1530 30%,#0c1a3a 50%,#08102a 70%,#050a18)}
+.hero-stars{position:absolute;inset:0;overflow:hidden}
+.h-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.9;transform:scale(1.4)}}
+.shooting{position:absolute;height:1px;background:linear-gradient(to right,transparent,var(--accent),transparent);opacity:0;animation:shoot var(--d) linear infinite}
+@keyframes shoot{0%{opacity:0;transform:translateX(0) translateY(0)}5%{opacity:.7}25%{opacity:0;transform:translateX(250px) translateY(120px)}100%{opacity:0}}
+.armillary{position:absolute;top:8%;right:8%;width:300px;height:300px;opacity:.06;animation:armSpin 120s linear infinite}
+@keyframes armSpin{to{transform:rotate(360deg)}}
+.mosque-silhouette{position:absolute;bottom:0;left:0;right:0;height:160px;opacity:.1}
+.crescent-deco{position:absolute;top:10%;left:6%;width:90px;height:90px;border-radius:50%;box-shadow:-12px 4px 0 0 var(--accent);opacity:.1;animation:cFloat 10s ease-in-out infinite}
+@keyframes cFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,162,67,.06),transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:15%;left:20%;width:350px;height:350px;background:radial-gradient(circle,rgba(15,166,142,.04),transparent 60%);pointer-events:none}
+.prayer-card{background:linear-gradient(145deg,rgba(12,20,48,.9),rgba(8,15,35,.95));border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(20px);overflow:hidden;position:relative}
+.prayer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.prayer-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(50,65,100,.2);font-size:.88rem}.prayer-row:last-child{border-bottom:none}
+.prayer-row.active-prayer{color:var(--accent2);font-weight:600}
+.moon-display{width:85px;height:85px;border-radius:50%;position:relative;overflow:hidden;background:linear-gradient(135deg,#f5e6a3,#e8d48b);box-shadow:0 0 25px rgba(245,230,163,.15)}
+.moon-shadow-overlay{position:absolute;top:0;height:100%;background:var(--bg);transition:all .5s;border-radius:50%}
+.feat-card{background:linear-gradient(150deg,var(--card),rgba(8,15,35,.9));border:1px solid var(--border);border-radius:16px;padding:1.6rem;cursor:pointer;transition:all .4s cubic-bezier(.25,.46,.45,.94);position:relative;overflow:hidden}
+.feat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s}
+.feat-card:hover{transform:translateY(-6px);border-color:rgba(201,162,67,.25);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.feat-card:hover::after{opacity:1}
+.feat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.8rem;transition:transform .3s}
+.feat-card:hover .feat-icon{transform:scale(1.1)}
+.verse-bar{background:linear-gradient(135deg,rgba(201,162,67,.06),rgba(201,162,67,.02));border:1px solid rgba(201,162,67,.12);border-radius:14px;padding:1.1rem 1.6rem}
+.page-section{display:none;min-height:100vh;padding-top:70px}.page-section.active{display:block;animation:pgIn .5s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.f-label{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-bottom:.3rem}
+.f-input{width:100%;padding:.65rem .9rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.88rem;font-family:inherit;transition:all .3s;outline:none}
+.f-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,162,67,.1)}
+.f-input option{background:var(--bg2);color:var(--text)}
+.btn-gold{padding:.65rem 1.6rem;background:linear-gradient(135deg,var(--accent),#9a7a2e);color:#0a0e1a;border:none;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,67,.3)}
+.btn-outline{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .9rem;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.82rem;transition:all .3s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.res-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.res-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(50,65,100,.2)}.res-row:last-child{border-bottom:none}
+.res-lbl{color:var(--muted);font-size:.83rem;display:flex;align-items:center;gap:.5rem}
+.res-val{font-weight:600;color:var(--accent2);font-size:.88rem}
+.compass-wrap{width:170px;height:170px;border-radius:50%;border:2px solid var(--border);position:relative;margin:1rem auto;background:radial-gradient(circle,rgba(12,20,48,.8),var(--bg2))}
+.compass-needle{position:absolute;top:50%;left:50%;width:3px;height:65px;transform-origin:bottom center;transform:translateX(-50%) translateY(-100%);background:linear-gradient(to top,var(--accent),#8b6914);border-radius:2px;transition:transform 1s cubic-bezier(.25,.46,.45,.94)}
+.compass-center-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:9px;height:9px;background:var(--accent);border-radius:50%;z-index:2}
+.compass-lbl{position:absolute;font-size:.6rem;font-weight:700;color:var(--muted)}
+.wf-cell,.wf-cell-ar{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-weight:700;color:var(--accent2);transition:all .3s;font-size:.95rem}
+.wf-cell{background:var(--card);border:1px solid var(--border)}.wf-cell:hover{background:rgba(201,162,67,.08);border-color:var(--accent);transform:scale(1.05)}
+.wf-cell-ar{background:rgba(201,162,67,.04);border:1px solid rgba(201,162,67,.15);direction:rtl}.wf-cell-ar:hover{background:rgba(201,162,67,.1);border-color:var(--accent);transform:scale(1.05)}
+.letter-row{display:grid;grid-template-columns:55px 70px 70px 70px;gap:.4rem;padding:.45rem .6rem;border-bottom:1px solid rgba(50,65,100,.15);font-size:.82rem;align-items:center}.letter-row:last-child{border-bottom:none}
+.letter-header{font-weight:700;color:var(--accent2);font-size:.75rem;background:rgba(201,162,67,.04);border-radius:6px 6px 0 0}
+#toasts{position:fixed;top:75px;right:16px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{padding:.6rem 1rem;border-radius:10px;font-size:.82rem;transform:translateX(120%);transition:transform .3s;max-width:280px}.toast.show{transform:translateX(0)}
+.toast-ok{background:rgba(15,166,142,.12);border:1px solid rgba(15,166,142,.3);color:#5eead4}
+.toast-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+.planet-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+.planet-syams{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.25)}
+.planet-zuhrah{background:rgba(236,72,153,.1);color:#f472b6;border:1px solid rgba(236,72,153,.25)}
+.planet-atharid{background:rgba(148,163,184,.1);color:#94a3b8;border:1px solid rgba(148,163,184,.25)}
+.planet-qomar{background:rgba(147,197,253,.1);color:#93c5fd;border:1px solid rgba(147,197,253,.25)}
+.planet-zuhal{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.planet-musytari{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.25)}
+.planet-marikh{background:rgba(251,146,60,.1);color:#fb923c;border:1px solid rgba(251,146,60,.25)}
+.hour-row{display:grid;grid-template-columns:65px 1fr;gap:.4rem;padding:.5rem .7rem;border-radius:8px;transition:all .25s;cursor:pointer;align-items:center;font-size:.82rem;border:1px solid transparent}
+.hour-row:hover{background:rgba(201,162,67,.04)}
+.hour-row.is-best{background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.15)}
+.hour-row.is-worst{background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.12)}
+.hour-row.is-selected{background:rgba(201,162,67,.08);border-color:rgba(201,162,67,.2)}
+.rating-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .7rem;border-radius:20px;font-size:.75rem;font-weight:700}
+.nama-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:8px;font-size:.8rem;background:var(--bg2);border:1px solid var(--border);color:var(--text);direction:rtl;transition:all .2s}
+.nama-chip:hover{border-color:var(--accent);background:rgba(201,162,67,.06)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,67,.3)}100%{box-shadow:0 0 0 12px rgba(201,162,67,0)}}
+.ilmu-section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.2rem}
+.ilmu-section h3{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:.8rem}
+.ilmu-section p,.ilmu-section li{font-size:.85rem;color:var(--muted);line-height:1.8}
+.ilmu-section ul{padding-left:1.2rem}
+.ilmu-section li{margin-bottom:.3rem}
+.ilmu-term{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem}
+.ilmu-term strong{color:var(--accent2)}
+@media(max-width:768px){.crescent-deco{width:50px;height:50px}.armillary{width:150px;height:150px;opacity:.04}.wf-cell,.wf-cell-ar{width:40px;height:40px;font-size:.8rem}.compass-wrap{width:140px;height:140px}.compass-needle{height:55px}.mosque-silhouette{height:100px}.letter-row{grid-template-columns:42px 55px 55px 55px;font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+<nav class="main-nav" id="mainNav">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between h-14">
+  <button onclick="goHome()" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:.4rem"><div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#8b6914);display:flex;align-items:center;justify-content:center"><i class="fas fa-moon" style="color:#0a0e1a;font-size:.8rem"></i></div><span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--text)">FalakDigital</span></button>
+  <div class="hidden lg:flex items-center gap-0">
+    <button class="nav-link active" data-nav="home" onclick="goHome()">Beranda</button>
+    <button class="nav-link" data-nav="ilmu" onclick="goPage('ilmu')">Ilmu Falak</button>
+    <button class="nav-link" data-nav="falaki" onclick="goPage('falaki')">Falaki</button>
+    <button class="nav-link" data-nav="waktu" onclick="goPage('waktu')">Waktu Baik</button>
+    <button class="nav-link" data-nav="wifiq" onclick="goPage('wifiq')">WiFiq</button>
+    <button class="nav-link" data-nav="kalender" onclick="goPage('kalender')">Kalender</button>
+    <button class="nav-link" data-nav="keserasian" onclick="goPage('keserasian')">Keserasian</button>
+  </div>
+  <button onclick="toggleMM()" class="lg:hidden" style="background:none;border:none;color:var(--text);font-size:1rem;cursor:pointer"><i class="fas fa-bars"></i></button>
+</div>
+<div id="mobMenu" class="lg:hidden hidden px-4 pb-3" style="border-top:1px solid var(--border)"><div class="flex flex-col gap-1 pt-2">
+  <button class="nav-link text-left" onclick="goHome();toggleMM()">Beranda</button>
+  <button class="nav-link text-left" onclick="goPage('ilmu');toggleMM()">Ilmu Falak</button>
+  <button class="nav-link text-left" onclick="goPage('falaki');toggleMM()">Kalkulator Falaki</button>
+  <button class="nav-link text-left" onclick="goPage('waktu');toggleMM()">Waktu Baik</button>
+  <button class="nav-link text-left" onclick="goPage('wifiq');toggleMM()">Bikin WiFiq</button>
+  <button class="nav-link text-left" onclick="goPage('kalender');toggleMM()">Kalender Hijriyah</button>
+  <button class="nav-link text-left" onclick="goPage('keserasian');toggleMM()">Keserasian</button>
+</div></div>
+</nav>
+
+<!-- ==================== BERANDA ==================== -->
+<section id="pg-home" class="page-section active" style="padding-top:0">
+<div class="hero"><div class="hero-stars" id="starsBox"></div><div class="hero-glow"></div><div class="hero-glow2"></div><div class="crescent-deco"></div>
+<svg class="armillary" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#c9a243" stroke-width=".5"/><circle cx="100" cy="100" r="70" fill="none" stroke="#c9a243" stroke-width=".5"/><circle cx="100" cy="100" r="50" fill="none" stroke="#c9a243" stroke-width=".4"/><ellipse cx="100" cy="100" rx="90" ry="40" fill="none" stroke="#c9a243" stroke-width=".4" transform="rotate(23 100 100)"/><ellipse cx="100" cy="100" rx="90" ry="40" fill="none" stroke="#c9a243" stroke-width=".4" transform="rotate(-23 100 100)"/><line x1="10" y1="100" x2="190" y2="100" stroke="#c9a243" stroke-width=".3"/><line x1="100" y1="10" x2="100" y2="190" stroke="#c9a243" stroke-width=".3"/><circle cx="100" cy="100" r="3" fill="#c9a243" opacity=".5"/></svg>
+<div class="shooting" style="top:18%;left:8%;width:80px;--d:5s"></div><div class="shooting" style="top:35%;left:25%;width:60px;--d:7s;animation-delay:3s"></div>
+<svg class="mosque-silhouette" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,160 L0,120 L60,120 L60,85 L80,50 L90,35 L100,50 L120,85 L120,120 L300,120 L300,105 L320,70 L330,40 L335,25 L340,40 L350,70 L370,105 L370,120 L550,120 L560,100 L570,75 L575,50 L580,75 L590,100 L600,120 L720,120 L720,95 L740,60 L755,30 L760,15 L765,30 L780,60 L800,95 L800,120 L1000,120 L1000,110 L1020,80 L1035,45 L1040,30 L1045,45 L1060,80 L1080,110 L1080,120 L1300,120 L1300,115 L1320,95 L1330,70 L1335,55 L1340,70 L1350,95 L1370,115 L1370,120 L1440,120 L1440,160Z" fill="#050a18"/></svg>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-28" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center">
+  <div class="flex items-center gap-2 mb-4"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite"></span><span style="font-size:.7rem;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase">Ilmu Falak & Astronomi Islam</span></div>
+  <h1 style="font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.08;margin-bottom:.8rem"><span style="color:var(--text)">Falak</span><span style="color:var(--accent)">Digital</span></h1>
+  <p style="font-size:clamp(.85rem,1.6vw,1rem);color:var(--muted);max-width:480px;line-height:1.7;margin-bottom:1.8rem">Platform perhitungan falak modern — waktu shalat, arah kiblat, waktu baik, kalender Hijriyah, wifiq, dan keserasian.</p>
+  <div class="verse-bar mb-8 max-w-xl"><p id="verseText" style="font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;line-height:1.7;margin-bottom:.2rem;color:var(--text)"></p><p id="verseSrc" style="font-size:.75rem;color:var(--accent);font-weight:600"></p></div>
+  <div class="flex flex-col lg:flex-row gap-4 max-w-3xl">
+    <div class="prayer-card flex-1 p-4 min-w-[260px]"><div class="flex items-center justify-between mb-2"><h3 style="font-size:.88rem;font-weight:700;color:var(--accent2)"><i class="fas fa-clock" style="margin-right:.3rem"></i>Waktu Shalat</h3><span style="font-size:.65rem;color:var(--muted)" id="prayerCity">Jakarta</span></div><div id="prayerTimesHome"></div></div>
+    <div class="flex flex-col gap-3" style="min-width:220px">
+      <div class="prayer-card p-4"><h3 style="font-size:.88rem;font-weight:700;color:var(--accent2);margin-bottom:.5rem"><i class="fas fa-calendar-alt" style="margin-right:.3rem"></i>Hari Ini</h3><p style="font-size:.85rem;margin-bottom:.2rem" id="todayGreg"></p><p style="font-size:.8rem;color:var(--accent)" id="todayHijri"></p><p style="font-size:.75rem;color:var(--muted)" id="todayDay"></p></div>
+      <div class="prayer-card p-4 flex items-center gap-3"><div class="moon-display" id="moonHomeVis"><div class="moon-shadow-overlay" id="moonHomeShadow"></div></div><div><p style="font-size:.8rem;font-weight:600" id="moonHomeName">—</p><p style="font-size:.7rem;color:var(--muted)" id="moonHomeAge">—</p></div></div>
+    </div>
+  </div>
+</div></div>
+<!-- Feature Cards -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+  <div class="text-center mb-8"><h2 style="font-size:1.6rem;font-weight:700;margin-bottom:.3rem">Peralatan Falak</h2><p style="color:var(--muted);font-size:.85rem">Pilih alat perhitungan yang Anda butuhkan</p></div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="feat-card" onclick="goPage('ilmu')"><div class="feat-icon" style="background:rgba(201,162,67,.1)"><i class="fas fa-star-and-crescent" style="color:var(--accent)"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Ilmu Falak</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Pelajari dasar ilmu falak, hisab, rukyat, dan sejarah astronomi Islam.</p></div>
+    <div class="feat-card" onclick="goPage('falaki')"><div class="feat-icon" style="background:rgba(201,162,67,.1)"><i class="fas fa-compass" style="color:var(--accent)"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Kalkulator Falaki</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Waktu shalat, arah kiblat, posisi matahari & bulan, fase bulan.</p></div>
+    <div class="feat-card" onclick="goPage('waktu')"><div class="feat-icon" style="background:rgba(15,166,142,.1)"><i class="fas fa-clock" style="color:var(--emerald)"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Waktu Baik</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Jadwal waktu perjalanan berdasarkan sistem planet.</p></div>
+    <div class="feat-card" onclick="goPage('wifiq')"><div class="feat-icon" style="background:rgba(168,85,247,.1)"><i class="fas fa-th" style="color:#a855f7"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Bikin WiFiq</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Kotak ajaib dari teks Arab berdasarkan perhitungan Abjad.</p></div>
+    <div class="feat-card" onclick="goPage('kalender')"><div class="feat-icon" style="background:rgba(59,130,246,.1)"><i class="fas fa-calendar-day" style="color:#3b82f6"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Kalender Hijriyah</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Konversi Masehi-Hijriyah, tanggal penting Islam.</p></div>
+    <div class="feat-card" onclick="goPage('keserasian')"><div class="feat-icon" style="background:rgba(244,63,94,.1)"><i class="fas fa-heart" style="color:#f43f5e"></i></div><h3 style="font-size:1rem;font-weight:700;margin-bottom:.3rem">Keserasian</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5">Keserasian pernikahan berdasarkan kaidah Abjadun.</p></div>
+  </div>
+</div>
+<footer class="site-footer py-6" style="border-top:1px solid var(--border);background:rgba(5,10,24,.9)"><div class="max-w-7xl mx-auto px-4 sm:px-6 text-center"><p style="font-size:.75rem;color:var(--muted)">FalakDigital — Ilmu Falak & Astronomi Islam</p></div></footer>
+</section>
+
+<!-- ==================== ILMU FALAK ==================== -->
+<section id="pg-ilmu" class="page-section">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.8rem;font-weight:700;margin-bottom:.3rem">Ilmu Falak</h2>
+<p style="color:var(--muted);font-size:.88rem;margin-bottom:2rem">Pengantar ilmu falak dan astronomi Islam</p>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-book-open" style="margin-right:.4rem"></i>Apa itu Ilmu Falak?</h3>
+<p>Ilmu Falak (علم الفلك) adalah ilmu yang mempelajari benda-benda langit dan fenomena alam di luar atmosfer bumi. Dalam konteks Islam, ilmu falak digunakan untuk menentukan ibadah seperti waktu shalat, arah kiblat, awal bulan Hijriyah, dan waktu puasa.</p>
+<p style="margin-top:.5rem">Ilmu ini memiliki kedudukan yang sangat penting dalam peradaban Islam, karena banyak ibadah yang bergantung pada perhitungan astronomis yang akurat.</p>
+</div>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-history" style="margin-right:.4rem"></i>Sejarah Singkat</h3>
+<p>Peradaban Islam telah mengembangkan ilmu falak sejak abad ke-8 Masehi. Para ilmuwan Islam banyak berkontribusi terhadap perkembangan astronomi dunia:</p>
+<ul style="margin-top:.5rem">
+<li><strong>Al-Khawarizmi</strong> — Mengembangkan tabel astronomi (Zij) dan konsep aljabar untuk perhitungan falak.</li>
+<li><strong>Al-Battani</strong> — Menentukan panjang tahun surya dengan akurasi tinggi dan memperbaiki teori Ptolemy.</li>
+<li><strong>Ibn al-Shatir</strong> — Mengembangkan model heliosentris yang kemudian mempengaruhi Copernicus.</li>
+<li><strong>Ulugh Beg</strong> — Membangun observatorium di Samarkand dengan instrumen astronomi terbesar pada masanya.</li>
+<li><strong>Al-Biruni</strong> — Menghitung jari-jari bumi dan membahas metode penentuan arah kiblat.</li>
+<li><strong>Jamaluddin al-Maridini</strong> — Menulis tabel astronomi yang menjadi referensi utama para ahli falak.</li>
+</ul>
+</div>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-mosque" style="margin-right:.4rem"></i>Dua Metode Penentuan Bulan Hijriyah</h3>
+<div class="ilmu-term"><strong>1. Hisab (Perhitungan)</strong><p style="margin-top:.2rem">Metode penentuan posisi bulan melalui perhitungan matematis berdasarkan data astronomis. Hisab memprediksi kemungkinan hilal terlihat di suatu wilayah. Contoh: metode hisab hakiki wujudul hilal, imkanur rukyat, dan hisab urfi.</p></div>
+<div class="ilmu-term"><strong>2. Rukyat (Pengamatan Langsung)</strong><p style="margin-top:.2rem">Metode penentuan awal bulan dengan mengamati hilal (bulan sabit baru) secara langsung di langit. Rukyat bisa dilakukan dengan mata telanjang (rukyat bi al-ru'yah) atau dengan alat (rukyat bi al-hisab/teleskop).</p></div>
+</div>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-calculator" style="margin-right:.4rem"></i>Istilah Penting dalam Ilmu Falak</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="ilmu-term"><strong>Hilal</strong><p style="margin-top:.2rem">Bulan sabit pertama kali terlihat setelah konjungsi (ijtima'), penanda awal bulan Hijriyah baru.</p></div>
+<div class="ilmu-term"><strong>Ijtimak / Konjungsi</strong><p style="margin-top:.2rem">Keadaan ketika matahari dan bulan berada pada bujur ekliptika yang sama (new moon).</p></div>
+<div class="ilmu-term"><strong>Deklinasi</strong><p style="margin-top:.2rem">Sudut antara posisi benda langit dengan bidang ekuator langit. Menentukan panjang siang dan malam.</p></div>
+<div class="ilmu-term"><strong>Ekuinoks</strong><p style="margin-top:.2rem">Momen ketika panjang siang dan malam hampir sama, terjadi sekitar 21 Maret dan 23 September.</p></div>
+<div class="ilmu-term"><strong>Eklipse / Gerhana</strong><p style="margin-top:.2rem">Peristiwa ketika benda langit terhalang oleh bayangan benda langit lainnya.</p></div>
+<div class="ilmu-term"><strong>Jakarta Sidereal</strong><p style="margin-top:.2rem">Waktu yang diukur berdasarkan rotasi bumi relatif terhadap bintang tetap, bukan matahari.</p></div>
+<div class="ilmu-term"><strong>Zawal</strong><p style="margin-top:.2rem">Momen ketika matahari berada di titik tertinggi di langit (puncak transit), waktu masuk dzuhur.</p></div>
+<div class="ilmu-term"><strong>Falak</strong><p style="margin-top:.2rem">Kata Arab yang berarti "orbit" atau "lingkaran langit". Juga merujuk pada ilmu astronomi dalam tradisi Islam.</p></div>
+</div>
+</div>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-globe" style="margin-right:.4rem"></i>Konsep Dasar Hisab</h3>
+<p>Perhitungan hisab bergantung pada beberapa data astronomis utama:</p>
+<ul style="margin-top:.5rem">
+<li><strong>Data Ephemeris</strong> — Posisi matahari dan bulan (bujur, lintang, jarak, deklinasi) pada waktu tertentu.</li>
+<li><strong>Koordinat Geografis</strong> — Lintang dan bujur tempat pengamatan.</li>
+<li><strong>Ketinggian Hilal</strong> — Sudut elevasi hilal saat matahari terbenam.</li>
+<li><strong>Elongasi</strong> — Jarak sudut antara matahari dan bulan.</li>
+<li><strong>Kriteria Imkanur Rukyat</strong> — Standar yang digunakan untuk menentukan apakah hilal bisa terlihat (misal: kriteria MABIMS: elongasi ≥ 3° dan ketinggian ≥ 2°).</li>
+</ul>
+</div>
+
+<div class="ilmu-section">
+<h3><i class="fas fa-book" style="margin-right:.4rem"></i>Kitab dan Referensi Utama</h3>
+<ul>
+<li><strong>Kitab al-Madkhal al-Kabir</strong> — Abu Ma'syar al-Falaki (waktu perjalanan planet).</li>
+<li><strong>Al-Qanun al-Mas'udi</strong> — Al-Biruni (ensiklopedia astronomi).</li>
+<li><strong>Zij-i Ilkhani</strong> — Nashiruddin al-Tusi (tabel astronomi).</li>
+<li><strong>Sulaiman al-Jamal</strong> — Kitab Tafsir Ilmi (tafsir ayat falak).</li>
+<li><strong>Buku-buku KEMENAG RI</strong> — Pedoman hisab dan rukyat resmi Indonesia.</li>
+</ul>
+</div>
+
+<div class="ilmu-section" style="border-left:3px solid var(--accent)">
+<h3><i class="fas fa-hands-praying" style="margin-right:.4rem"></i>Niat dan Tujuan Ilmu Falak</h3>
+<p>Dalam Islam, mempelajari ilmu falak adalah ibadah jika diniatkan untuk:</p>
+<ul style="margin-top:.3rem">
+<li>Menunaikan ibadah dengan tepat waktu (shalat, puasa, haji).</li>
+<li>Menentukan arah kiblat yang benar.</li>
+<li>Mengetahui tanda-tanda kebesaran Allah di langit.</li>
+<li>Mengisi hari-hari dengan dzikir dan amal saleh berdasarkan ketentuan waktu.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ==================== KALKULATOR FALAKI ==================== -->
+<section id="pg-falaki" class="page-section">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.7rem;font-weight:700;margin-bottom:.3rem">Kalkulator Falaki</h2>
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem">Hitung waktu shalat, arah kiblat, dan fase bulan</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="res-card">
+<h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.8rem"><i class="fas fa-cog" style="margin-right:.3rem"></i>Pengaturan</h3>
+<div style="margin-bottom:.8rem"><label class="f-label">Lokasi</label><select id="falCity" class="f-input" onchange="falCityChange()"><option value="-6.2088,106.8456" selected>Jakarta</option><option value="-7.2575,112.7521">Surabaya</option><option value="-6.9175,107.6191">Bandung</option><option value="-8.6705,115.2126">Denpasar</option><option value="3.5952,98.6722">Medan</option><option value="-5.1477,119.4327">Makassar</option><option value="-7.7956,110.3695">Yogyakarta</option><option value="1.3521,103.8198">Singapura</option></select></div>
+<div class="grid grid-cols-2 gap-3" style="margin-bottom:.8rem"><div><label class="f-label">Lintang</label><input type="number" id="falLat" class="f-input" value="-6.2088" step="0.0001"></div><div><label class="f-label">Bujur</label><input type="number" id="falLng" class="f-input" value="106.8456" step="0.0001"></div></div>
+<div style="margin-bottom:.8rem"><label class="f-label">Tanggal</label><input type="date" id="falDate" class="f-input"></div>
+<button class="btn-gold w-full" onclick="calcFalaki()"><i class="fas fa-calculator" style="margin-right:.3rem"></i>Hitung</button>
+</div>
+<div class="res-card"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.8rem"><i class="fas fa-clock" style="margin-right:.3rem"></i>Waktu Shalat</h3><div id="falResult"><p style="color:var(--muted);text-align:center;padding:1.5rem 0;font-size:.82rem">Klik "Hitung" untuk melihat</p></div></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+<div class="res-card" style="text-align:center"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.6rem"><i class="fas fa-compass" style="margin-right:.3rem"></i>Arah Kiblat</h3><div class="compass-wrap"><div class="compass-center-dot"></div><div class="compass-needle" id="qNeedle"></div><span class="compass-lbl" style="top:5px;left:50%;transform:translateX(-50%)">U</span><span class="compass-lbl" style="bottom:5px;left:50%;transform:translateX(-50%)">S</span><span class="compass-lbl" style="left:5px;top:50%;transform:translateY(-50%)">B</span><span class="compass-lbl" style="right:5px;top:50%;transform:translateY(-50%)">T</span></div><p id="qDeg" style="color:var(--muted);font-size:.82rem;margin-top:.4rem">&mdash;</p></div>
+<div class="res-card" style="text-align:center"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.6rem"><i class="fas fa-moon" style="margin-right:.3rem"></i>Fase Bulan</h3><div class="moon-display" style="margin:.8rem auto;width:75px;height:75px" id="falMoonVis"><div class="moon-shadow-overlay" id="falMoonShadow"></div></div><p id="falMoonName" style="font-weight:600;font-size:.85rem">&mdash;</p><p id="falMoonAge" style="color:var(--muted);font-size:.78rem">&mdash;</p><p id="falMoonIllum" style="color:var(--muted);font-size:.78rem">&mdash;</p></div>
+</div>
+</div>
+</section>
+
+<!-- ==================== WAKTU BAIK ==================== -->
+<section id="pg-waktu" class="page-section">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.7rem;font-weight:700;margin-bottom:.3rem">Waktu Baik Perjalanan</h2>
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:.3rem">Sistem Jam Planet — Abu Ma'syar al-Falakil Kibri</p>
+<p style="color:var(--muted);font-size:.75rem;margin-bottom:1.5rem">Disusun oleh: Riyadul Maisah</p>
+<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:var(--emerald);margin-bottom:.8rem"><i class="fas fa-search" style="margin-right:.3rem"></i>Cek Waktu</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="f-label">Hari</label><select id="wbDay" class="f-input" onchange="calcWB()"><option value="0">Minggu</option><option value="1">Senin</option><option value="2">Selasa</option><option value="3">Rabu</option><option value="4">Kamis</option><option value="5">Jumat</option><option value="6">Sabtu</option></select></div>
+<div><label class="f-label">Jam</label><select id="wbHour" class="f-input" onchange="calcWB()"><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option></select></div>
+</div></div>
+<div id="wbResult"></div>
+<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.8rem"><i class="fas fa-list" style="margin-right:.3rem"></i>Jadwal 24 Jam — <span id="wbDayTitle">Minggu</span></h3><div id="wbSchedule"></div></div>
+<div class="res-card"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.8rem"><i class="fas fa-info-circle" style="margin-right:.3rem"></i>Keterangan Planet</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="wbKeterangan"></div><p style="font-size:.7rem;color:var(--muted);margin-top:.8rem"><strong>Sumber:</strong> Kitab al-Madkhal al-Kabir 'ala 'Ilm Ahkam an-Nujum.</p></div>
+</div>
+</section>
+
+<!-- ==================== BIKIN WIFIQ ==================== -->
+<section id="pg-wifiq" class="page-section">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.7rem;font-weight:700;margin-bottom:.3rem">Bikin WiFiq</h2>
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem">Buat kotak ajaib dari teks Arab berdasarkan Abjad</p>
+<div class="res-card mb-4">
+<div style="margin-bottom:.8rem"><label class="f-label">Teks Arab (tanpa harakat)</label><input type="text" id="wfText" class="f-input" placeholder="Contoh: بسمالله" dir="rtl" style="font-size:1.1rem"></div>
+<div style="margin-bottom:.8rem"><label class="f-label">Ukuran Kotak</label><select id="wfSize" class="f-input"><option value="3">3x3</option><option value="4">4x4</option><option value="5" selected>5x5</option></select></div>
+<button class="btn-gold w-full" onclick="genWF()"><i class="fas fa-th" style="margin-right:.3rem"></i>Buat WiFiq</button>
+</div>
+<div id="wfResult"></div>
+</div>
+</section>
+
+<!-- ==================== KALENDER HIJRIYAH ==================== -->
+<section id="pg-kalender" class="page-section">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.7rem;font-weight:700;margin-bottom:.3rem">Kalender Hijriyah</h2>
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem">Konversi Masehi-Hijriyah</p>
+<div style="display:flex;gap:.3rem;margin-bottom:1.2rem"><button class="tab-b active" id="tabM2H" onclick="kalTab('m2h')">Masehi → Hijriyah</button><button class="tab-b" id="tabH2M" onclick="kalTab('h2m')">Hijriyah → Masehi</button></div>
+<div id="panM2H" class="res-card mb-4"><div style="margin-bottom:.8rem"><label class="f-label">Tanggal Masehi</label><input type="date" id="m2hD" class="f-input"></div><button class="btn-gold w-full" onclick="convM2H()"><i class="fas fa-exchange-alt" style="margin-right:.3rem"></i>Konversi</button><div id="m2hRes" class="mt-3"></div></div>
+<div id="panH2M" class="res-card mb-4" style="display:none"><div class="grid grid-cols-3 gap-3"><div><label class="f-label">Tanggal</label><input type="number" id="h2mDay" class="f-input" min="1" max="30" value="1"></div><div><label class="f-label">Bulan</label><select id="h2mMon" class="f-input"><option value="1">Muharram</option><option value="2">Safar</option><option value="3">Rabiul Awal</option><option value="4">Rabiul Akhir</option><option value="5">Jumadil Awal</option><option value="6">Jumadil Akhir</option><option value="7">Rajab</option><option value="8">Sya'ban</option><option value="9">Ramadhan</option><option value="10">Syawal</option><option value="11">Dzulqa'dah</option><option value="12">Dzulhijjah</option></select></div><div><label class="f-label">Tahun</label><input type="number" id="h2mYr" class="f-input" value="1446"></div></div><button class="btn-gold w-full mt-3" onclick="convH2M()"><i class="fas fa-exchange-alt" style="margin-right:.3rem"></i>Konversi</button><div id="h2mRes" class="mt-3"></div></div>
+<div class="res-card"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.8rem"><i class="fas fa-star" style="margin-right:.3rem"></i>Tanggal Penting Islam</h3><div id="impDates" class="flex flex-col gap-2"></div></div>
+</div>
+</section>
+
+<!-- ==================== KESERASIAN PASANGAN ==================== -->
+<section id="pg-keserasian" class="page-section">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+<button class="btn-outline mb-5" onclick="goHome()"><i class="fas fa-arrow-left"></i> Beranda</button>
+<h2 style="font-size:1.7rem;font-weight:700;margin-bottom:.3rem">Keserasian Pasangan</h2>
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:.3rem">Hitung keserasian berdasarkan kaidah Abjadun</p>
+<p style="color:var(--muted);font-size:.75rem;margin-bottom:1.5rem">Rumus: (Nama 1 + Nama 2) ÷ 9, ambil sisa.</p>
+<div class="res-card mb-4">
+<h3 style="font-size:.95rem;font-weight:600;color:#f43f5e;margin-bottom:.8rem"><i class="fas fa-heart" style="margin-right:.3rem"></i>Masukkan Nama Pasangan</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="f-label">Pasangan 1 (Bahasa Arab)</label><input type="text" id="ks1" class="f-input" placeholder="مثال: محمد" dir="rtl" style="font-size:1.1rem"></div>
+<div><label class="f-label">Pasangan 2 (Bahasa Arab)</label><input type="text" id="ks2" class="f-input" placeholder="مثال: فاطمة" dir="rtl" style="font-size:1.1rem"></div>
+</div>
+<button class="btn-gold w-full mt-3" onclick="calcKS()"><i class="fas fa-balance-scale" style="margin-right:.3rem"></i>Hitung Keserasian</button>
+</div>
+<div id="ksResult"></div>
+</div>
+</section>
+
+<script>
+// ===== DATA =====
+var abjadMap={'ا':1,'أ':1,'إ':1,'آ':1,'ب':2,'ج':3,'د':4,'ه':5,'ة':5,'و':6,'ز':7,'ح':8,'ط':9,'ي':10,'ى':10,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+var arabicD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toAN(n){if(n<0)return'-'+toAN(Math.abs(n));return n.toString().split('').map(function(d){return arabicD[parseInt(d)]}).join('')}
+var hM=['Muharram','Safar',"Rabi'ul Awal","Rabi'ul Akhir",'Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
+var hMA=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var dayN=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var impD=[{m:1,d:1,n:'Tahun Baru Hijriyah'},{m:1,d:10,n:'Hari Asyura'},{m:3,d:12,n:'Maulid Nabi SAW'},{m:7,d:27,n:"Isra Mi'raj NAW SAW"},{m:8,d:15,n:"Nisfu Sya'ban"},{m:9,d:1,n:'Awal Ramadhan'},{m:9,d:27,n:'Lailatul Qadr'},{m:10,d:1,n:'Idul Fitri'},{m:12,d:9,n:'Hari Arafah'},{m:12,d:10,n:'Idul Adha'}];
+var verses=[{t:"Dialah yang menjadikan matahari bersinar dan bulan bercahaya, dan ditetapkan-Nya manzilah-manzilah untuk perjalanan bulan, agar kamu mengetahui bilangan tahun dan perhitungan.",s:"QS. Yunus: 5"},{t:"Sesungguhnya dalam penciptaan langit dan bumi, dan pergantian malam dan siang, terdapat tanda-tanda bagi orang yang berakal.",s:"QS. Ali Imran: 190"},{t:"Matahari dan bulan beredar menurut perhitungan yang teliti.",s:"QS. Ar-Rahman: 5"},{t:"Barangsiapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan ke surga.",s:"HR. Muslim"},{t:"Ilmu tanpa amal adalah kegilaan, dan amal tanpa ilmu adalah kesia-siaan.",s:"Imam Al-Ghazali"},{t:"Jangan bersedih, karena kesedihan datang dari kegembiraan yang pergi.",s:"Jalaluddin Rumi"},{t:"Hati yang terbangun melihat segala sesuatu sebagai tanda kekuasaan Allah.",s:"Ibnu Arabi"},{t:"Barangsiapa mengenal dirinya, maka ia mengenal Tuhannya.",s:"Kalam Sufi"},{t:"Sesungguhnya Allah itu Indah dan mencintai keindahan.",s:"HR. Muslim"},{t:"Bersyukurlah kepada-Ku, niscaya Aku akan menambah nikmat-Ku kepadamu.",s:"QS. Ibrahim: 7"}];
+
+// Waktu Baik
+var planets=['Syams','Zuhrah',"'Atharid",'Qomar','Zuhal','Musytari','Marikh'];
+var dOff=[0,3,6,2,5,1,4];
+var pI={'Syams':{a:'سعده يعمل فيها افعل الخير',i:'Baik untuk memulai pekerjaan.',r:'Baik',bc:'planet-syams',ic:'fa-sun',c:'#fbbf24'},'Zuhrah':{a:'سعده يعمل فيها لطلاب الحوائج',i:'Baik untuk mencari kebutuhan.',r:'Baik',bc:'planet-zuhrah',ic:'fa-gem',c:'#f472b6'},"'Atharid":{a:'ممجحه',i:'Antara baik dan buruk.',r:'Netral',bc:'planet-atharid',ic:'fa-circle-half-stroke',c:'#94a3b8'},'Qomar':{a:'سعده لا يبع فيها',i:'Baik, kurang baik untuk jual beli.',r:'Cukup',bc:'planet-qomar',ic:'fa-moon',c:'#93c5fd'},'Zuhal':{a:'نحسه يعمل فيها افعل الشر',i:'Naas / jelek / tidak baik.',r:'Naas',bc:'planet-zuhal',ic:'fa-skull-crossbones',c:'#f87171'},'Musytari':{a:'سعده يسعى فيها لطلاب الحوائج',i:'TERBAIK! Tercapai segala maksud.',r:'Terbaik',bc:'planet-musytari',ic:'fa-crown',c:'#34d399'},'Marikh':{a:'نحسه',i:'Kurang baik.',r:'Kurang',bc:'planet-marikh',ic:'fa-exclamation-triangle',c:'#fb923c'}};
+function getPlanet(d,h){return planets[(dOff[d]+((h-6+24)%24))%7]}
+
+// Nama DB untuk keserasian
+var namaDB=[
+{n:'محمد',g:'L'},{n:'أحمد',g:'L'},{n:'علي',g:'L'},{n:'حسن',g:'L'},{n:'حسين',g:'L'},{n:'عمر',g:'L'},{n:'خالد',g:'L'},{n:'يوسف',g:'L'},{n:'إبراهيم',g:'L'},{n:'موسى',g:'L'},
+{n:'عثمان',g:'L'},{n:'مصطفى',g:'L'},{n:'عبدالله',g:'L'},{n:'نور',g:'L'},{n:'رشيد',g:'L'},{n:'كريم',g:'L'},{n:'صالح',g:'L'},{n:'فهد',g:'L'},{n:'سامي',g:'L'},{n:'حبيب',g:'L'},
+{n:'طارق',g:'L'},{n:'حمزة',g:'L'},{n:'بلال',g:'L'},{n:'سلمان',g:'L'},{n:'زيد',g:'L'},{n:'طيب',g:'L'},{n:'إسحاق',g:'L'},{n:'يعقوب',g:'L'},{n:'داود',g:'L'},{n:'سليمان',g:'L'},
+{n:'زكريا',g:'L'},{n:'يحيى',g:'L'},{n:'إلياس',g:'L'},{n:'شعيب',g:'L'},{n:'هارون',g:'L'},{n:'إدريس',g:'L'},{n:'آدم',g:'L'},{n:'نوح',g:'L'},{n:'رزاق',g:'L'},{n:'وهاب',g:'L'},
+{n:'فاطمة',g:'P'},{n:'عائشة',g:'P'},{n:'خديجة',g:'P'},{n:'مريم',g:'P'},{n:'زينب',g:'P'},{n:'آسية',g:'P'},{n:'صفية',g:'P'},{n:'أمينة',g:'P'},{n:'جميلة',g:'P'},{n:'سعيدة',g:'P'},
+{n:'نبيلة',g:'P'},{n:'كريمة',g:'P'},{n:'لطيفة',g:'P'},{n:'حليمة',g:'P'},{n:'بثينة',g:'P'},{n:'راضية',g:'P'},{n:'حسنة',g:'P'},{n:'ميمونة',g:'P'},{n:'رقية',g:'P'},{n:'سلمى',g:'P'},
+{n:'ناعمة',g:'P'},{n:'هند',g:'P'},{n:'رحمة',g:'P'},{n:'نعمة',g:'P'},{n:'هدى',g:'P'},{n:'نادية',g:'P'},{n:'وعد',g:'P'},{n:'أمل',g:'P'},{n:'دعاء',g:'P'},{n:'حنين',g:'P'},
+{n:'يسر',g:'P'},{n:'روضة',g:'P'},{n:'بهية',g:'P'},{n:'عفاف',g:'P'},{n:'وفاء',g:'P'},{n:'إخلاص',g:'P'},{n:'تقوى',g:'P'},{n:'حكمة',g:'P'},{n:'أسماء',g:'P'},{n:'سكينة',g:'P'}
+];
+namaDB.forEach(function(x){x.v=calcA(x.n);x.m9=x.v%9===0?9:x.v%9});
+
+// NAV
+function goHome(){document.querySelectorAll('.page-section').forEach(function(p){p.classList.remove('active')});document.getElementById('pg-home').classList.add('active');uNav('home');window.scrollTo({top:0,behavior:'smooth'})}
+function goPage(pg){document.querySelectorAll('.page-section').forEach(function(p){p.classList.remove('active')});document.getElementById('pg-'+pg).classList.add('active');uNav(pg);window.scrollTo({top:0,behavior:'smooth'})}
+function uNav(pg){document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');if(l.dataset.nav===pg)l.classList.add('active')})}
+function toggleMM(){document.getElementById('mobMenu').classList.toggle('hidden')}
+function toast(m,t){t=t||'ok';var c=document.getElementById('toasts'),e=document.createElement('div');e.className='toast toast-'+t;e.textContent=m;c.appendChild(e);setTimeout(function(){e.classList.add('show')},10);setTimeout(function(){e.classList.remove('show');setTimeout(function(){e.remove()},300)},3000)}
+
+// CORE
+function calcA(t){var s=0;for(var i=0;i<t.length;i++){if(abjadMap[t[i]]!==undefined)s+=abjadMap[t[i]]}return s}
+function g2h(y,m,d){if(m<=2){y--;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);var JD=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;var L=Math.floor(JD-1948439.5+10632),N=Math.floor((L-1)/10631);var L2=L-10631*N+354,J=Math.floor((10985-L2)/5316)*Math.floor((50*L2)/17719)+Math.floor(L2/5670)*Math.floor((43*L2)/15238);var L3=L2-Math.floor((30-J)/15)*Math.floor((17719*J)/50)-Math.floor(J/16)*Math.floor((15238*J)/43)+29;var M=Math.floor((24*L3)/709),D=L3-Math.floor((709*M)/24),Y=30*N+J-30;return{year:Y,month:M,day:D}}
+function h2g(y,m,d){var JD=Math.floor((11*y+3)/30)+354*y+30*m-Math.floor((m-1)/2)+d+1948439.5-385;var Z=Math.floor(JD+0.5),A=Math.floor((Z-1867216.25)/36524.25),B=Z+1+A-Math.floor(A/4);var C=B+1524,D2=Math.floor((C-122.1)/365.25),E=Math.floor(365.25*D2),F=Math.floor((C-E)/30.6001);var dG=C-E-Math.floor(30.6001*F),mG=(F<14)?F-1:F-13,yG=(mG>2)?D2-4716:D2-4715;return{year:yG,month:mG,day:dG}}
+function fmtH(h){return h.day+' '+hM[h.month-1]+' '+h.year+' H'}
+function moonAge(dt){var r=new Date(2000,0,6,18,14,0).getTime();return(((dt.getTime()-r)/86400000%29.53058770576)+29.53058770576)%29.53058770576}
+function mN(a){if(a<1.85)return"Bulan Baru";if(a<5.53)return"Sabit Awal";if(a<9.22)return"Separuh Awal";if(a<12.91)return"Hampir Purnama";if(a<16.61)return"Purnama";if(a<20.30)return"Menurun";if(a<23.99)return"Separuh Akhir";if(a<27.68)return"Sabit Akhir";return"Bulan Baru"}
+function mI(a){return Math.round((1-Math.cos(2*Math.PI*a/29.53058770576))/2*100)}
+function setMS(e,a){if(!e)return;var ph=a/29.53058770576,il=(1-Math.cos(2*Math.PI*ph))/2;if(ph<0.5){e.style.left=(il*100)+'%';e.style.width=((1-il)*100)+'%';e.style.borderRadius=il>0.5?'50% 0 0 50%':'50%'}else{e.style.left='0';e.style.width=((1-il)*100)+'%';e.style.borderRadius=il>0.5?'0 50% 50% 0':'50%'}}
+
+// PRAYER TIMES
+function qibla(la,lo){var kL=21.4225*Math.PI/180,kN=39.8262*Math.PI/180,lR=la*Math.PI/180,oR=lo*Math.PI/180;var d=Math.atan2(Math.sin(kN-oR),Math.cos(lR)*Math.tan(kL)-Math.sin(lR)*Math.cos(kN-oR))*180/Math.PI;return((d%360)+360)%360}
+function pTimes(dt,la,lo,tz){var PI=Math.PI,R=PI/180,D=180/PI;var st=new Date(dt.getFullYear(),0,0),dy=Math.floor((dt-st)/86400000);var dc=-23.45*Math.cos(R*(360/365)*(dy+10));var B=R*(360/365)*(dy-81);var eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);var nn=12+tz-lo/15-eq/60;function ha(a){var c=(Math.cos(R*a)-Math.sin(R*la)*Math.sin(R*dc))/(Math.cos(R*la)*Math.cos(R*dc));if(c>1||c<-1)return 0;return D*Math.acos(c)/15}var rs=nn-ha(0.833),ss=nn+ha(0.833),fj=nn-ha(18),is=nn+ha(17);var sn=Math.abs(la-dc);var ag=D*Math.atan(1/(1+Math.tan(R*Math.abs(sn))));var ar=nn+ha(ag);function fm(h){if(isNaN(h)||!isFinite(h))return'--:--';var hh=Math.floor(h),mm=Math.floor((h-hh)*60);return hh.toString().padStart(2,'0')+':'+mm.toString().padStart(2,'0')}return{imsak:fm(fj-0.0333),fajr:fm(fj),syuruq:fm(rs),dzuhur:fm(nn+0.0167),ashar:fm(ar),maghrib:fm(ss+0.05),isya:fm(is)}}
+
+function makeStars(){var c=document.getElementById('starsBox');if(!c)return;c.innerHTML='';for(var i=0;i<70;i++){var s=document.createElement('div');s.className='h-star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(2+Math.random()*5)+'s');s.style.animationDelay=Math.random()*5+'s';var z=(0.8+Math.random()*1.5)+'px';s.style.width=z;s.style.height=z;c.appendChild(s)}}
+
+// INIT
+function initHome(){
+  makeStars();var q=verses[Math.floor(Math.random()*verses.length)];document.getElementById('verseText').textContent='"'+q.t+'"';document.getElementById('verseSrc').textContent='— '+q.s;
+  setInterval(function(){var q2=verses[Math.floor(Math.random()*verses.length)];var vt=document.getElementById('verseText'),vs=document.getElementById('verseSrc');vt.style.opacity='0';vs.style.opacity='0';setTimeout(function(){vt.textContent='"'+q2.t+'"';vs.textContent='— '+q2.s;vt.style.opacity='1';vs.style.opacity='1'},400)},8000);
+  document.getElementById('verseText').style.transition='opacity .4s';document.getElementById('verseSrc').style.transition='opacity .4s';
+  var now=new Date();var ms=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('todayGreg').textContent=now.getDate()+' '+ms[now.getMonth()]+' '+now.getFullYear();
+  var h=g2h(now.getFullYear(),now.getMonth()+1,now.getDate());document.getElementById('todayHijri').textContent=fmtH(h);document.getElementById('todayDay').textContent=dayN[now.getDay()];
+  var ag=moonAge(now);document.getElementById('moonHomeName').textContent=mN(ag);document.getElementById('moonHomeAge').textContent='Usia: '+ag.toFixed(1)+' hari';setMS(document.getElementById('moonHomeShadow'),ag);
+  uHP();document.getElementById('falDate').value=now.toISOString().split('T')[0];document.getElementById('m2hD').value=now.toISOString().split('T')[0];
+  document.getElementById('wbDay').value=now.getDay();document.getElementById('wbHour').value=now.getHours();rID();
+  initWB();
+}
+function uHP(){var now=new Date(),la=-6.2088,lo=106.8456,tz=7;var pt=pTimes(now,la,lo,tz);var cH=now.getHours(),cM=now.getMinutes(),cT=cH*60+cM;var or=['imsak','fajr','syuruq','dzuhur','ashar','maghrib','isya'];var lb={imsak:'Imsak',fajr:'Subuh',syuruq:'Syuruq',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};var ic={imsak:'fa-cloud-moon',fajr:'fa-cloud-moon',syuruq:'fa-sun',dzuhur:'fa-sun',ashar:'fa-cloud-sun',maghrib:'fa-moon',isya:'fa-moon'};var h='';var fn=false;or.forEach(function(p){var pp=pt[p].split(':');var pT=parseInt(pp[0])*60+parseInt(pp[1]);var nx=!fn&&pT>cT;if(nx)fn=true;h+='<div class="prayer-row'+(nx?' active-prayer':'')+'"><span class="res-lbl"><i class="fas '+ic[p]+'" style="width:16px;text-align:center;color:'+(nx?'var(--accent2)':'var(--accent)')+'"></i>'+lb[p]+'</span><span class="res-val" style="'+(nx?'color:var(--accent2)':'')+'">'+pt[p]+'</span></div>'});document.getElementById('prayerTimesHome').innerHTML=h}
+function rID(){var h='';impD.forEach(function(d){h+='<div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;display:flex;align-items:center;gap:.5rem;font-size:.82rem"><i class="fas fa-star" style="color:var(--accent);font-size:.65rem"></i><span style="flex:1">'+d.n+'</span><span style="color:var(--accent);font-size:.78rem">'+d.d+' '+hM[d.m-1]+'</span></div>'});document.getElementById('impDates').innerHTML=h}
+
+// FALAKI
+function falCityChange(){var v=document.getElementById('falCity').value.split(',');document.getElementById('falLat').value=v[0];document.getElementById('falLng').value=v[1]}
+function calcFalaki(){var la=parseFloat(document.getElementById('falLat').value),lo=parseFloat(document.getElementById('falLng').value),ds=document.getElementById('falDate').value;if(isNaN(la)||isNaN(lo)){toast('Koordinat tidak valid','err');return}var dt=ds?new Date(ds):new Date();var tz=7;if(lo>112.5&&lo<=120)tz=8;if(lo>120)tz=9;var pt=pTimes(dt,la,lo,tz);var ic={imsak:'fa-cloud-moon',fajr:'fa-cloud-moon',syuruq:'fa-sun',dzuhur:'fa-sun',ashar:'fa-cloud-sun',maghrib:'fa-moon',isya:'fa-moon'};var lb={imsak:'Imsak',fajr:'Subuh',syuruq:'Syuruq',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};var h='';['imsak','fajr','syuruq','dzuhur','ashar','maghrib','isya'].forEach(function(p){h+='<div class="res-row"><span class="res-lbl"><i class="fas '+ic[p]+'" style="width:16px;text-align:center;color:var(--accent)"></i>'+lb[p]+'</span><span class="res-val">'+pt[p]+'</span></div>'});document.getElementById('falResult').innerHTML=h;var q=qibla(la,lo);document.getElementById('qNeedle').style.transform='translateX(-50%) translateY(-100%) rotate('+q+'deg)';document.getElementById('qDeg').innerHTML='<strong style="color:var(--accent2)">'+q.toFixed(1)+'&deg;</strong> dari utara';var ag=moonAge(dt);document.getElementById('falMoonName').textContent=mN(ag);document.getElementById('falMoonAge').textContent='Usia: '+ag.toFixed(1)+' hari';document.getElementById('falMoonIllum').textContent='Penerangan: '+mI(ag)+'%';setMS(document.getElementById('falMoonShadow'),ag);toast('Perhitungan berhasil!')}
+
+// WAKTU BAIK
+function initWB(){calcWB();rWS();rWK()}
+function calcWB(){var di=parseInt(document.getElementById('wbDay').value),hr=parseInt(document.getElementById('wbHour').value);var p=getPlanet(di,hr),inf=pI[p];document.getElementById('wbDayTitle').textContent=dayN[di];var js=hr.toString().padStart(2,'0')+':00';document.getElementById('wbResult').innerHTML='<div class="res-card mb-4" style="border-left:3px solid '+inf.c+'"><div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-3"><div style="width:56px;height:56px;border-radius:14px;background:'+inf.c+'15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas '+inf.ic+'" style="font-size:1.3rem;color:'+inf.c+'"></i></div><div class="flex-1"><div class="flex items-center gap-2 flex-wrap mb-1"><span style="font-size:.78rem;color:var(--muted)">'+dayN[di]+', '+js+'</span><span class="rating-badge" style="background:'+inf.c+'20;color:'+inf.c+';border:1px solid '+inf.c+'40"><i class="fas '+inf.ic+'" style="font-size:.6rem"></i> '+inf.r+'</span></div><h3 style="font-size:1.3rem;font-weight:700;color:'+inf.c+'">'+p+'</h3></div></div><div style="background:var(--bg2);border-radius:8px;padding:.8rem;margin-bottom:.6rem"><p style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem;font-weight:600">Teks Arab:</p><p style="font-size:1rem;color:var(--text);direction:rtl;text-align:right;line-height:1.7">'+inf.a+'</p></div><p style="font-size:.82rem;color:var(--text);line-height:1.6"><strong style="color:var(--accent2)">Artinya:</strong> '+inf.i+'</p></div>';rWS()}
+function rWS(){var di=parseInt(document.getElementById('wbDay').value),sh=parseInt(document.getElementById('wbHour').value);var hrs=[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2,3,4,5];var h='';hrs.forEach(function(hr){var p=getPlanet(di,hr),inf=pI[p],js=hr.toString().padStart(2,'0')+':00';var b=p==='Musytari',w=p==='Zuhal',sl=hr===sh;var rc='hour-row';if(b)rc+=' is-best';if(w)rc+=' is-worst';if(sl)rc+=' is-selected';h+='<div class="'+rc+'" onclick="document.getElementById(\'wbHour\').value='+hr+';calcWB()"><span style="font-weight:600;font-size:.82rem;color:'+(sl?'var(--accent2)':'var(--muted)')+'">'+js+'</span><div class="flex items-center gap-2"><span class="planet-badge '+inf.bc+'"><i class="fas '+inf.ic+'" style="font-size:.55rem"></i>'+p+'</span>'+(b?'<span style="font-size:.6rem;color:#34d399;font-weight:600">TERBAIK</span>':'')+(w?'<span style="font-size:.6rem;color:#f87171;font-weight:600">NAAS</span>':'')+'</div></div>'});document.getElementById('wbSchedule').innerHTML=h}
+function rWK(){var or=['Musytari','Syams','Zuhrah','Qomar',"'Atharid",'Marikh','Zuhal'];var h='';or.forEach(function(p){var inf=pI[p];h+='<div style="background:var(--bg2);border-radius:8px;padding:.7rem .8rem;border-left:3px solid '+inf.c+'"><div class="flex items-center gap-2 mb-1"><i class="fas '+inf.ic+'" style="color:'+inf.c+';font-size:.8rem"></i><span style="font-weight:700;color:'+inf.c+';font-size:.85rem">'+p+'</span></div><p style="font-size:.75rem;color:var(--muted);line-height:1.4">'+inf.i+'</p></div>'});document.getElementById('wbKeterangan').innerHTML=h}
+
+// WIFIQ
+function genWF(){var t=document.getElementById('wfText').value,sz=parseInt(document.getElementById('wfSize').value);if(!t){toast('Masukkan teks Arab','err');return}var v=calcA(t);if(v===0){toast('Teks tidak valid','err');return}var ls=[];var rt=0;for(var i=0;i<t.length;i++){var c=t[i],vv=abjadMap[c];if(vv!==undefined){rt+=vv;ls.push({ch:c,v:vv,ar:toAN(vv),cu:rt})}}var n2=sz*sz,mc=Math.floor(v/n2),rm=v%n2;var g=[];for(var r=0;r<sz;r++){g[r]=[];for(var cc=0;cc<sz;cc++){g[r][cc]=mc+(r*sz+cc<rm?1:0)}}var cs=0;for(var r2=0;r2<sz;r2++)for(var c2=0;c2<sz;c2++)cs+=g[r2][c2];g[sz-1][sz-1]+=v-cs;var gA=g.map(function(row){return row.map(function(vv){return toAN(vv)})});var h='';h+='<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:#a855f7;margin-bottom:.6rem"><i class="fas fa-pen-nib" style="margin-right:.3rem"></i>Teks Input</h3><div style="background:var(--bg2);border-radius:8px;padding:1rem;text-align:center;margin-bottom:.8rem"><p style="font-size:1.6rem;direction:rtl;line-height:1.8" dir="rtl">'+t+'</p></div><div class="grid grid-cols-3 gap-2"><div style="text-align:center;padding:.5rem;background:var(--bg2);border-radius:6px"><p style="font-size:.68rem;color:var(--muted)">Huruf</p><p style="font-size:1rem;font-weight:700;color:var(--accent2)">'+ls.length+'</p></div><div style="text-align:center;padding:.5rem;background:var(--bg2);border-radius:6px"><p style="font-size:.68rem;color:var(--muted)">Total</p><p style="font-size:1rem;font-weight:700;color:var(--accent2)">'+v+'</p></div><div style="text-align:center;padding:.5rem;background:var(--bg2);border-radius:6px"><p style="font-size:.68rem;color:var(--muted)">Arab</p><p style="font-size:1rem;font-weight:700;color:var(--accent2)" dir="rtl">'+toAN(v)+'</p></div></div></div>';h+='<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:#a855f7;margin-bottom:.6rem"><i class="fas fa-list-ol" style="margin-right:.3rem"></i>Nilai Huruf (Abjad)</h3><div style="overflow-x:auto"><div class="letter-row letter-header"><span>Huruf</span><span>Nilai</span><span>Arab</span><span>Kum.</span></div>';ls.forEach(function(l){h+='<div class="letter-row"><span style="font-size:1.1rem;text-align:center" dir="rtl">'+l.ch+'</span><span style="font-weight:700;color:var(--accent2)">'+l.v+'</span><span style="font-weight:700;color:var(--accent2)" dir="rtl">'+l.ar+'</span><span style="font-size:.75rem;color:var(--muted)">'+l.cu+'</span></div>'});h+='<div class="letter-row" style="border-top:2px solid rgba(201,162,67,.15);padding-top:.5rem"><span style="font-weight:700;color:var(--accent2)">Total</span><span style="font-weight:900;color:var(--accent2)">'+v+'</span><span style="font-weight:900;color:var(--accent2)" dir="rtl">'+toAN(v)+'</span><span></span></div></div></div>';h+='<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:#a855f7;margin-bottom:.6rem"><i class="fas fa-th" style="margin-right:.3rem"></i>WiFiq '+sz+'x'+sz+'</h3><div style="display:inline-grid;grid-template-columns:repeat('+sz+',1fr);gap:3px">';for(var gi=0;gi<sz;gi++)for(var gj=0;gj<sz;gj++)h+='<div class="wf-cell">'+g[gi][gj]+'</div>';h+='</div></div>';h+='<div class="res-card" style="border-left:3px solid rgba(201,162,67,.3)"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.6rem"><i class="fas fa-border-all" style="margin-right:.3rem"></i>WiFiq (Angka Arab)</h3><div style="display:inline-grid;grid-template-columns:repeat('+sz+',1fr);gap:3px">';for(var ai=0;ai<sz;ai++)for(var aj=0;aj<sz;aj++)h+='<div class="wf-cell-ar">'+gA[ai][aj]+'</div>';h+='</div><p style="font-size:.68rem;color:var(--muted);margin-top:.5rem;text-align:center" dir="rtl">المجموع: '+toAN(v)+'</p></div>';document.getElementById('wfResult').innerHTML=h;toast('WiFiq berhasil dibuat!')}
+
+// KALENDER
+function kalTab(t){document.getElementById('panM2H').style.display=t==='m2h'?'block':'none';document.getElementById('panH2M').style.display=t==='h2m'?'block':'none';document.getElementById('tabM2H').classList.toggle('active',t==='m2h');document.getElementById('tabH2M').classList.toggle('active',t==='h2m')}
+function convM2H(){var ds=document.getElementById('m2hD').value;if(!ds){toast('Pilih tanggal','err');return}var p=ds.split('-'),y=parseInt(p[0]),m=parseInt(p[1]),d=parseInt(p[2]);var h=g2h(y,m,d);document.getElementById('m2hRes').innerHTML='<div style="background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:1rem;text-align:center"><p style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Tanggal Hijriyah</p><p style="font-size:1.3rem;font-weight:700;color:var(--accent2)">'+h.day+' '+hM[h.month-1]+' '+h.year+' H</p><p style="font-size:.9rem;color:var(--muted);margin-top:.2rem" dir="rtl">'+h.day+' '+hMA[h.month-1]+' '+h.year+'</p></div>';toast('Konversi berhasil!')}
+function convH2M(){var d=parseInt(document.getElementById('h2mDay').value),m=parseInt(document.getElementById('h2mMon').value),y=parseInt(document.getElementById('h2mYr').value);if(isNaN(d)||isNaN(m)||isNaN(y)){toast('Lengkapi tanggal','err');return}var g=h2g(y,m,d);var ms=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];document.getElementById('h2mRes').innerHTML='<div style="background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:1rem;text-align:center"><p style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem">Tanggal Masehi</p><p style="font-size:1.3rem;font-weight:700;color:var(--accent2)">'+g.day+' '+ms[g.month-1]+' '+g.year+'</p></div>';toast('Konversi berhasil!')}
+
+// KESERASIAN
+function calcKS(){
+  var n1=document.getElementById('ks1').value.trim(),n2=document.getElementById('ks2').value.trim();
+  if(!n1||!n2){toast('Masukkan kedua nama','err');return}
+  var v1=calcA(n1),v2=calcA(n2);
+  if(v1===0||v2===0){toast('Nama harus berisi huruf hijaiyah','err');return}
+  var tot=v1+v2;var si=tot%9;if(si===0)si=9;
+  var tf={1:{r:'Sangat Buruk',c:'#ef4444',i:'fa-times-circle',t:'Tidak ada kebaikan sama sekali di dalam pernikahan tersebut.',a:'Perbanyak istikharah dan pertimbangan.'},2:{r:'Sangat Baik & Harmonis',c:'#10b981',i:'fa-heart',t:'Sangat cocok, bagus, harmonis, dan penuh berkah.',a:'Pernikahan ini penuh keharmonisan.'},3:{r:'Awalnya Sulit',c:'#f59e0b',i:'fa-hourglass-start',t:'Awalnya buruk, namun akhirnya mendapatkan kelapangan setelah masa sempit.',a:'Dibutuhkan kesabaran di awal.'},4:{r:'Baik & Berkat',c:'#34d399',i:'fa-check-circle',t:'Banyak kebaikan dan membawa keberkahan rezeki bagi pasangan.',a:'Pernikahan ini membawa kebaikan.'},5:{r:'Pertengahan',c:'#eab308',i:'fa-minus-circle',t:'Kehidupan rumah tangga biasa, rawan perceraian jika tidak sabar.',a:'Kesabaran sangat diperlukan.'},6:{r:'Sangat Buruk',c:'#dc2626',i:'fa-exclamation-triangle',t:'Sangat buruk, banyak kerusakan dan perpecahan.',a:'Pertimbangkan dengan sangat matang.'},7:{r:'Baik di Awal',c:'#f97316',i:'fa-hourglass-half',t:'Bagus di awal namun berpotensi memburuk di akhir.',a:'Bangun fondasi yang kuat sejak awal.'},8:{r:'Penuh Kebaikan',c:'#059669',i:'fa-shield-alt',t:'Penuh kebaikan, keberuntungan, ketenteraman, dan keselamatan.',a:'Pernikahan ini membawa ketenteraman.'},9:{r:'Sangat Tidak Baik',c:'#b91c1c',i:'fa-ban',t:'Dipenuhi kesengsaraan dan penderitaan.',a:'Banyak-banyaklah berdoa jika terlanjur.'}};
+  var rs=tf[si];var isB=[1,3,5,6,7,9].indexOf(si)!==-1;
+  var h='';
+  // Hasil utama
+  h+='<div class="res-card mb-4" style="border-left:3px solid '+rs.c+'"><div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-3"><div style="width:56px;height:56px;border-radius:14px;background:'+rs.c+'18;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas '+rs.i+'" style="font-size:1.3rem;color:'+rs.c+'"></i></div><div class="flex-1"><div class="flex items-center gap-2 flex-wrap mb-1"><span class="rating-badge" style="background:'+rs.c+'20;color:'+rs.c+';border:1px solid '+rs.c+'40"><i class="fas '+rs.i+'" style="font-size:.6rem"></i> '+rs.r+'</span><span style="font-size:.75rem;color:var(--muted)">Sisa: <strong style="color:'+rs.c+'">'+si+'</strong></span></div><h3 style="font-size:1.3rem;font-weight:700;color:'+rs.c+'">Hasil: Sisa '+si+'</h3></div></div>';
+  h+='<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3"><div style="text-align:center;padding:.8rem;background:var(--bg2);border-radius:8px"><p style="font-size:.7rem;color:var(--muted)">Pasangan 1</p><p style="font-weight:600;font-size:1.1rem;direction:rtl" dir="rtl">'+n1+'</p><p style="font-size:.8rem;color:var(--accent);margin-top:.2rem">Nilai: <strong>'+v1+'</strong></p></div><div style="text-align:center;padding:.8rem;background:var(--bg2);border-radius:8px"><p style="font-size:.7rem;color:var(--muted)">Pasangan 2</p><p style="font-weight:600;font-size:1.1rem;direction:rtl" dir="rtl">'+n2+'</p><p style="font-size:.8rem;color:var(--accent);margin-top:.2rem">Nilai: <strong>'+v2+'</strong></p></div></div>';
+  h+='<div style="background:var(--bg2);border-radius:8px;padding:.8rem;margin-bottom:.6rem"><p style="font-size:.72rem;color:var(--muted);margin-bottom:.2rem;font-weight:600">Tafsir:</p><p style="font-size:.9rem;color:var(--text);line-height:1.7">'+rs.t+'</p></div>';
+  h+='<p style="font-size:.82rem;color:var(--muted);line-height:1.6"><i class="fas fa-lightbulb" style="margin-right:.3rem;color:'+rs.c+'"></i><strong>Saran:</strong> '+rs.a+'</p></div>';
+  // Rincian
+  h+='<div class="res-card mb-4"><h3 style="font-size:.95rem;font-weight:600;color:var(--accent2);margin-bottom:.6rem"><i class="fas fa-calculator" style="margin-right:.3rem"></i>Rincian</h3><div class="res-row"><span class="res-lbl">Nama 1</span><span class="res-val" dir="rtl">'+n1+' = '+v1+'</span></div><div class="res-row"><span class="res-lbl">Nama 2</span><span class="res-val" dir="rtl">'+n2+' = '+v2+'</span></div><div class="res-row"><span class="res-lbl">Total</span><span class="res-val">'+tot+'</span></div><div class="res-row"><span class="res-lbl">÷ 9</span><span class="res-val">'+Math.floor(tot/9)+' sisa <strong style="color:'+rs.c+'">'+si+'</strong></span></div></div>';
+  // Referensi nama terbaik
+  if(isB){
+    h+='<div class="res-card mb-4" style="border-left:3px solid #10b981"><h3 style="font-size:.95rem;font-weight:600;color:#10b981;margin-bottom:.4rem"><i class="fas fa-star" style="margin-right:.3rem"></i>Referensi Nama Terbaik</h3><p style="font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:.8rem">Nama yang menghasilkan <strong style="color:#10b981">Sisa 2</strong>, <strong style="color:#34d399">Sisa 4</strong>, atau <strong style="color:#059669">Sisa 8</strong>:</p>';
+    var tg=[{s:2,l:'Sisa 2 — Sangat Baik',c:'#10b981',bg:'rgba(16,185,129,.05)',bd:'rgba(16,185,129,.15)'},{s:4,l:'Sisa 4 — Baik & Berkat',c:'#34d399',bg:'rgba(52,211,153,.05)',bd:'rgba(52,211,153,.15)'},{s:8,l:'Sisa 8 — Penuh Kebaikan',c:'#059669',bg:'rgba(5,150,105,.05)',bd:'rgba(5,150,105,.15)'}];
+    tg.forEach(function(t){
+      var nm2=((t.s-(v1%9===0?9:v1%9)+9)%9);if(nm2===0)nm2=9;
+      var nm1=((t.s-(v2%9===0?9:v2%9)+9)%9);if(nm1===0)nm1=9;
+      var m2=[],m1=[];
+      for(var mi=0;mi<namaDB.length;mi++){if(namaDB[mi].m9===nm2&&namaDB[mi].v!==v1){m2.push(namaDB[mi]);if(m2.length>=8)break}}
+      for(var mj=0;mj<namaDB.length;mj++){if(namaDB[mj].m9===nm1&&namaDB[mj].v!==v2){m1.push(namaDB[mj]);if(m1.length>=8)break}}
+      h+='<div style="background:'+t.bg+';border:1px solid '+t.bd+';border-radius:8px;padding:.8rem;margin-bottom:.6rem"><div class="flex items-center gap-2 mb-2"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:'+t.c+'20;color:'+t.c+';font-weight:700;font-size:.72rem">'+t.s+'</span><span style="font-size:.82rem;font-weight:700;color:'+t.c+'">'+t.l+'</span></div>';
+      h+='<div style="margin-bottom:.6rem"><p style="font-size:.72rem;color:var(--muted);margin-bottom:.3rem">Jika <strong dir="rtl">'+n1+'</strong> tetap, pasangan 2:</p><div style="display:flex;flex-wrap:wrap;gap:.25rem">';if(m2.length>0){m2.forEach(function(nm){h+='<span class="nama-chip" dir="rtl">'+nm.n+' <span style="color:var(--muted);font-size:.65rem">('+nm.v+')</span></span>'})}else{h+='<span style="font-size:.72rem;color:var(--muted)">—</span>'}h+='</div></div>';
+      h+='<div><p style="font-size:.72rem;color:var(--muted);margin-bottom:.3rem">Jika <strong dir="rtl">'+n2+'</strong> tetap, pasangan 1:</p><div style="display:flex;flex-wrap:wrap;gap:.25rem">';if(m1.length>0){m1.forEach(function(nm){h+='<span class="nama-chip" dir="rtl">'+nm.n+' <span style="color:var(--muted);font-size:.65rem">('+nm.v+')</span></span>'})}else{h+='<span style="font-size:.72rem;color:var(--muted)">—</span>'}h+='</div></div></div>';
+    });
+    h+='<p style="font-size:.68rem;color:var(--muted)"><i class="fas fa-info-circle" style="margin-right:.2rem"></i>Nilai dalam kurung = nilai Abjad. Ini referensi perhitungan, keputusan tetap pada Anda dan doa istikharah.</p></div>';
+  }
+  // Panduan
+  h+='<div class="res-card" style="border-left:3px solid #f43f5e"><h4 style="font-size:.88rem;font-weight:600;color:#f43f5e;margin-bottom:.6rem"><i class="fas fa-book" style="margin-right:.3rem"></i>Panduan Sisa 9</h4><div class="flex flex-col gap-1">';
+  [1,2,3,4,5,6,7,8,9].forEach(function(s){var t=tf[s];var cur=s===si;h+='<div style="padding:.5rem .6rem;border-radius:6px;display:flex;align-items:center;gap:.5rem;font-size:.78rem;background:'+(cur?t.c+'08':'transparent')+';border:1px solid '+(cur?t.c+'25':'transparent')+'"><span style="width:24px;height:24px;border-radius:50%;background:'+t.c+'12;display:flex;align-items:center;justify-content:center;font-weight:700;color:'+t.c+';font-size:.72rem">'+s+'</span><span style="flex:1;color:'+(cur?'var(--text)':'var(--muted)')+'">'+t.t+'</span>'+(cur?'<span style="font-size:.65rem;color:'+t.c+';font-weight:700">ANDA</span>':'')+'</div>'});
+  h+='</div></div>';
+  document.getElementById('ksResult').innerHTML=h;toast('Perhitungan selesai!');
+}
+
+window.addEventListener('scroll',function(){document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50)});
+initHome();
+</script>
+</body>
+</html>
